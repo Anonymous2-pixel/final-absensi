@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi | TEKNISI TKJ SKAMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video autoplay muted loop playsinline id="video-bg" class="no-print">
+        <source src="rp.mp4" type="video/mp4">
+    </video>
+
+    <audio id="bg-music" loop autoplay>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" class="no-print" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+    </div>
+
+    <div id="login-page" class="main-wrapper no-print">
+        <div class="card glass">
+            <div class="logo-wrapper"><img src="logo.jpg" alt="Logo" class="img-logo"></div>
+            <h1>ABSENSI TEKNISI <span class="text-blue">TKJ</span></h1>
+           
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder=" " required autocomplete="off">
+                    <label>Username</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder=" " required>
+                    <label>Password</label>
+                    <span class="toggle-password" onclick="togglePassword()">
+                        <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </span>
+                </div>
+                <button type="submit" class="btn-primary">MASUK SISTEM</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="main-wrapper hidden no-print">
+        <div class="card glass">
+            <h2>Halo, <span id="user-display" class="text-blue">Siswa</span></h2>
+            <p id="current-date" class="date-text"></p>
+            <div class="status-box">
+                <p>Status Kamu Hari Ini:</p>
+                <div id="absensi-status" class="status-label">MENGECEK...</div>
+            </div>
+            <div class="action-grid" id="absen-controls">
+                <button id="btn-hadir" onclick="kirimAbsen('HADIR')" class="btn-absen hadir">HADIR</button>
+                <button id="btn-izin" onclick="kirimAbsen('IZIN')" class="btn-absen izin">IZIN</button>
+            </div>
+            <button onclick="logout()" class="btn-logout">KELUAR</button>
+        </div>
+    </div>
+
+    <div id="report-page" class="main-wrapper hidden">
+        <div class="card glass wide-card">
+            <h2 id="report-title">LAPORAN ABSENSI TEKNISI TKJ SKAMA</h2>
+            <div class="table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Lengkap</th>
+                            <th>ID Siswa</th>
+                            <th>Tanggal</th>
+                            <th>Jam</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+            <div class="print-only signature-box">
+                <p>Mengetahui,</p><br><br><br>
+                <p><b>Instruktur TKJ</b></p>
+            </div>
+            <div class="admin-actions no-print">
+                <button onclick="window.print()" class="btn-action btn-print">CETAK PDF</button>
+                <button onclick="hapusSemuaData()" class="btn-action btn-danger">RESET DATA</button>
+                <button onclick="logout()" class="btn-action btn-back">LOGOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

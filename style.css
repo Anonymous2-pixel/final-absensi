@@ -1,0 +1,65 @@
+:root {
+    --primary: #00d4ff;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #000; color: #fff; min-height: 100vh; overflow-x: hidden; }
+
+/* Background UI */
+#video-bg { position: fixed; top: 50%; left: 50%; min-width: 100%; min-height: 100%; z-index: -1; transform: translate(-50%, -50%); object-fit: cover; filter: brightness(35%); }
+.main-wrapper { width: 100%; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.hidden { display: none !important; }
+
+/* Card & Logo */
+.card { background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 30px; padding: 35px; width: 100%; max-width: 400px; text-align: center; }
+.wide-card { max-width: 950px; max-height: 90vh; display: flex; flex-direction: column; }
+.img-logo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
+.logo-wrapper { margin-bottom: 20px; display: flex; justify-content: center; }
+
+/* Floating Labels Login */
+.input-group { position: relative; margin-bottom: 25px; }
+.input-group input { width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 15px; color: white; outline: none; }
+.input-group label { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; transition: 0.3s; font-size: 13px; }
+.input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label { top: -10px; left: 10px; font-size: 11px; color: var(--primary); background: #000; padding: 0 5px; }
+.toggle-password { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; }
+
+/* Tabel Admin (Scrollable & Sticky Header) */
+.table-container { background: white; border-radius: 15px; margin: 20px 0; overflow: auto; max-height: 450px; }
+.report-table { width: 100%; border-collapse: collapse; color: #333; min-width: 700px; }
+.report-table thead th { position: sticky; top: 0; background: #0f172a; color: white; padding: 15px; z-index: 2; }
+.report-table td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+
+/* Music Control */
+#music-control { position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 9999; backdrop-filter: blur(10px); }
+
+/* Buttons */
+.btn-primary { width: 100%; padding: 15px; background: var(--primary); border: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
+.btn-absen { padding: 15px; border: none; border-radius: 12px; color: white; font-weight: 700; cursor: pointer; margin: 5px; }
+.btn-absen:disabled { background: #444 !important; opacity: 0.5; cursor: not-allowed; }
+.hadir { background: #22c55e; } .izin { background: #f59e0b; }
+.btn-logout { background: rgba(255,255,255,0.1); border: none; color: white; padding: 10px; width: 100%; border-radius: 10px; margin-top: 10px; cursor: pointer; }
+.admin-actions { display: flex; gap: 10px; justify-content: center; }
+.btn-action { padding: 10px 20px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; }
+.btn-danger { background: #ef4444; color: white; } .btn-print { background: var(--primary); } .btn-back { background: #555; color: white; }
+
+.status-box { background: rgba(0,0,0,0.4); padding: 15px; border-radius: 15px; margin: 15px 0; }
+.status-label { font-weight: 800; font-size: 20px; color: var(--primary); }
+.text-blue { color: var(--primary); }
+.print-only { display: none; }
+
+/* LOGIKA CETAK BERSIH */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white !important; color: black !important; }
+    .main-wrapper { padding: 0 !important; display: block !important; }
+    .card { background: white !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; max-width: 100% !important; padding: 0 !important; }
+    .table-container { background: white !important; overflow: visible !important; max-height: none !important; }
+    .report-table { border: 1px solid black !important; width: 100% !important; }
+    .report-table th, .report-table td { border: 1px solid black !important; color: black !important; padding: 8px !important; }
+    .report-table thead th { background: #eee !important; position: static !important; }
+    h2 { color: black !important; text-align: center; margin-bottom: 20px; }
+    .print-only { display: block !important; }
+    .signature-box { margin-top: 40px; text-align: right; padding-right: 50px; }
+}
